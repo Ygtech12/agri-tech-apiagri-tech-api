@@ -1,0 +1,72 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.agri_tech_ethiopia"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        applicationId = "com.example.agri_tech_ethiopia"
+        minSdk = 26 
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+
+        multiDexEnabled true
+
+        // ⚠️ ማስተካከያ፡ ndk abiFilters ጠፍቷል 
+        // ምክንያቱም --split-per-abi ስንጠቀም ግጭት ይፈጥራል
+    }
+
+    // 1. AI ሞዴሉ እንዳይጨመቅ ይከላከላል
+    aaptOptions {
+        noCompress 'tflite'
+        noCompress 'lite'
+    }
+
+    // 2. የ .so ፋይሎችን በትክክል እንዲያገኝ ይረዳል
+    packagingOptions {
+        pickFirst 'lib/x86/libtensorflowlite_c.so'
+        pickFirst 'lib/x86_64/libtensorflowlite_c.so'
+        pickFirst 'lib/armeabi-v7a/libtensorflowlite_c.so'
+        pickFirst 'lib/arm64-v8a/libtensorflowlite_c.so'
+    }
+
+    // 3. jniLibs ፎልደርን እንዲያነብ ያደርገዋል
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    // TensorFlow Lite በሲስተም ደረጃ
+    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+    implementation 'org.tensorflow:tensorflow-lite-gpu:2.14.0'
+}

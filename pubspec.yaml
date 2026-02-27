@@ -1,0 +1,67 @@
+name: agri_tech_ethiopia
+description: "A professional Agri-Tech application for Ethiopian Farmers."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # ለዲዛይን እና ፎንት
+  google_fonts: ^6.2.1
+  hexcolor: ^3.0.1
+  
+  # ለዳታቤዝ (MongoDB)
+  mongo_dart: ^0.10.0
+  
+  # ለ API ግንኙነት (ለገበያ ዋጋ እና አየር ሁኔታ)
+  http: ^1.2.0
+  
+  # ለሎኬሽን
+  geolocator: ^13.0.1
+  geocoding: ^3.0.0
+  
+  # ለካሜራ እና AI (Disease Scan)
+  tflite_flutter_plus: ^0.0.1
+  image_picker: ^1.0.7
+  image: ^4.1.3
+  
+  # ለሂሳብ እና ለቀን ስራዎች
+  intl: ^0.19.0
+  path_provider: ^2.1.5
+  shared_preferences: ^2.2.0
+
+  # --- አዲስ የተጨመሩ (ለኖትፊኬሽን እና ባክግራውንድ ስራ) ---
+  flutter_local_notifications: ^17.0.0 
+  workmanager: ^0.5.2
+  permission_handler: ^11.3.1 # ለኖትፊኬሽን ፈቃድ መጠየቂያ
+  sqflite: ^2.4.1
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/app_icon.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/app_icon.png
+    - assets/images/splash_logo.png
+    - assets/models/model_unquant.tflite
+    - assets/models/labels.txt
